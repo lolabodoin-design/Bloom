@@ -100,6 +100,29 @@ section.view{display:none}section.view.on{display:block;animation:up .35s ease}
 .swap b{font-size:14px}.swap span{color:var(--mute);font-weight:600}
 #toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-150%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;font-size:14px;z-index:11;transition:transform .3s}
 #toast.on{transform:translate(-50%,0)}
+.dlist{display:grid;gap:8px}
+.drow{display:grid;grid-template-columns:90px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:18px;background:var(--card);box-shadow:var(--shadow);padding:10px 12px 10px 14px;min-height:60px;border-left:8px solid var(--c)}
+.drow .dn{font-family:Unbounded,sans-serif;font-weight:600;font-size:15px;display:grid}
+.drow .dn small{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--pink);font-weight:800}
+.drow .dsess{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.drow .dsess svg{width:22px;height:22px;color:var(--c);flex:none}
+.drow .dsess.r{color:var(--mute)}
+.drow .dedit{font-size:13px;font-weight:800;color:var(--ink);background:var(--bg);border-radius:99px;padding:8px 12px}
+#sheetbg{position:fixed;inset:0;background:#0007;z-index:20}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 18px 26px;max-height:88vh;overflow-y:auto;max-width:640px;margin:0 auto;animation:sh .28s ease}
+@keyframes sh{from{transform:translateY(100%)}to{transform:none}}
+#sheet[hidden],#sheetbg[hidden]{display:none}
+#sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+#sheet h2{font-size:24px}
+.shsub{margin:4px 0 12px;color:var(--mute);font-weight:700}
+.scard{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:3px solid transparent;border-radius:20px;background:var(--card);padding:12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.scard .ico{width:48px;height:48px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-content:center}
+.scard .ico svg{width:26px;height:26px}
+.scard.rest .ico{color:var(--ink)}
+.scard b{display:block;font-size:16px}
+.scard small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.scard.on{border-color:var(--c)}
+.scard .now{font-size:12px;font-weight:800;background:var(--c);color:#fff;border-radius:99px;padding:3px 9px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:16px 0 0;font-size:14px;color:var(--mute);font-weight:600}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
 </style>
@@ -115,9 +138,9 @@ section.view{display:none}section.view.on{display:block;animation:up .35s ease}
     <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="ringc" cx="60" cy="60" r="50" fill="none" stroke="var(--pink)" stroke-width="14" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" style="transition:stroke-dashoffset .8s"/></svg><div class="n"><span id="ringn">0/0</span><small>séances<br>cette semaine</small></div></div>
   </div>
   <h2 class="h2">Ta semaine</h2>
-  <p class="lead">Touche un jour pour changer sa séance ou l’échanger avec un autre jour.</p>
+  <p class="lead">Envie de changer ? Touche un jour (en haut ou dans la liste) et choisis ta séance.</p>
   <div class="strip" id="strip"></div>
-  <div class="dayedit" id="dayedit"></div>
+  <div class="dlist" id="dayedit"></div>
   <div id="weekwarn"></div>
   <div class="legend" id="legend"></div>
 </section>
@@ -287,6 +310,16 @@ section.view{display:none}section.view.on{display:block;animation:up .35s ease}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 </style>
 <div id="toast" role="status"></div>
+<div id="sheetbg" hidden></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden>
+  <div class="grab"></div>
+  <h2 id="sh-title">Lundi</h2>
+  <p class="shsub">Que veux-tu faire ce jour-là ?</p>
+  <div id="sh-opts"></div>
+  <p class="shsub" style="margin-top:18px">Ou échanger avec un autre jour :</p>
+  <div id="sh-swap" class="opts"></div>
+  <button class="ghost" id="sh-close" style="width:100%;margin-top:18px">Annuler</button>
+</div>
 <div id="timer" role="status"><span>Repos</span><span class="t" id="tt">0:00</span><button id="t-add">+30 s</button><button id="t-stop">Fini</button></div>
 
 <script>
@@ -412,10 +445,7 @@ function renderWeek(){
   $("strip").innerHTML=DAYS.map(([k,l],i)=>{const s=SESS[plan[k]]||SESS.repos,ok=plan[k]!=="repos"&&doneOn(plan[k],wd[i]);
     return `<button class="pill${plan[k]==="repos"?" rest":""}${k===tk?" today":""}${k===selDay?" sel":""}" style="--c:${s.c}" data-day="${k}" aria-label="${l} : ${esc(s.name)}"><span class="d">${l.slice(0,3)}</span>${IC[s.ic]}${ok?'<span class="ok">✓</span>':""}</button>`}).join("");
   const sd=DAYS.find(d=>d[0]===selDay),s=SESS[plan[selDay]];
-  $("dayedit").innerHTML=`<h3 style="color:${plan[selDay]==="repos"?"inherit":s.c}">${sd[1]} · ${esc(s.name)}</h3>
-  <div><p class="elab">Faire autre chose ce jour-là</p><div class="opts">${Object.keys(SESS).map(x=>`<button class="opt${x===plan[selDay]?" on":""}" data-set="${x}" style="--c:${SESS[x].c}">${IC[SESS[x].ic]}${esc(SESS[x].name)}</button>`).join("")}</div></div>
-  <div><p class="elab">Ou échanger avec un autre jour</p><div class="opts">${DAYS.filter(d=>d[0]!==selDay).map(([k,l])=>`<button class="swap" data-swap="${k}" style="--c:${SESS[plan[k]].c}"><b>${l.slice(0,3)}</b><span>${esc(SESS[plan[k]].name)}</span></button>`).join("")}</div></div>
-  <div class="row">${plan[selDay]!=="repos"?`<button class="big-btn" data-open="${plan[selDay]}" style="background:${s.c}">Voir la séance</button>`:""}<button class="ghost" id="reset">Remettre ma semaine type</button></div>`;
+  $("dayedit").innerHTML=DAYS.map(([k,l],i)=>{const x=SESS[plan[k]];return `<button class="drow" data-day="${k}" style="--c:${x.c}"><span class="dn">${l}${k===tk?'<small>Aujourd\'hui</small>':""}</span><span class="dsess${plan[k]==="repos"?" r":""}">${IC[x.ic]}${esc(x.name)}</span><span class="dedit">Modifier</span></button>`}).join("")+`<button class="ghost" id="reset" style="margin-top:6px">Remettre ma semaine type</button>`;
   const seq=DAYS.map(d=>plan[d[0]]),bad=[];
   for(let i=0;i<7;i++){const a=seq[i],b=seq[(i+1)%7];if(/^f[ab]$/.test(a)&&/^f[ab]$/.test(b))bad.push(DAYS[i][1]+" et "+DAYS[(i+1)%7][1])}
   const nf=seq.filter(x=>/^f[ab]$/.test(x)).length;let w="";
@@ -486,6 +516,13 @@ function stopTimer(){clearInterval(tInt);tInt=null;$("timer").classList.remove("
 $("t-stop").onclick=stopTimer;$("t-add").onclick=()=>{tEnd=Math.max(tEnd,Date.now())+30000;$("timer").classList.remove("end");run()};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tInt)tick()});
 
+function openSheet(){const l=DAYS.find(d=>d[0]===selDay)[1];$("sh-title").textContent=l;
+  $("sh-opts").innerHTML=Object.keys(SESS).map(k=>{const x=SESS[k];return `<button class="scard${k===plan[selDay]?" on":""}${k==="repos"?" rest":""}" data-set="${k}" style="--c:${x.c}"><span class="ico">${IC[x.ic]}</span><span><b>${esc(x.name)}</b><small>${esc(x.goal)}</small></span>${k===plan[selDay]?'<span class="now">Actuel</span>':""}</button>`}).join("");
+  $("sh-swap").innerHTML=DAYS.filter(d=>d[0]!==selDay).map(([k,dl])=>`<button class="swap" data-swap="${k}" style="--c:${SESS[plan[k]].c}"><b>${dl.slice(0,3)}</b><span>${esc(SESS[plan[k]].name)}</span></button>`).join("");
+  $("sheet").hidden=false;$("sheetbg").hidden=false;$("sheet").scrollTop=0;document.body.style.overflow="hidden";renderWeek()}
+function closeSheet(){$("sheet").hidden=true;$("sheetbg").hidden=true;document.body.style.overflow=""}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+$("sheetbg").addEventListener("click",closeSheet);
 let tT;function flash(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),1800)}
 function burst(el){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const r=el.getBoundingClientRect();const cols=["#ff4f8b","#ff9a6b","#a98bff","#2fc79b"];for(let i=0;i<14;i++){const s=document.createElement("span");s.className="conf";s.textContent=i%3?"●":"♥";s.style.color=cols[i%4];s.style.left=r.left+r.width/2+"px";s.style.top=r.top+"px";s.style.setProperty("--dx",(Math.random()*200-100)+"px");s.style.setProperty("--dy",(-Math.random()*140-40)+"px");s.style.setProperty("--r",Math.random()*360+"deg");document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}}
 
@@ -497,10 +534,11 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
-  if(t.dataset.day){selDay=t.dataset.day;renderWeek();return}
-  if(t.dataset.set){plan[selDay]=t.dataset.set;renderWeek();savePlan();flash(DAYS.find(d=>d[0]===selDay)[1]+" : "+SESS[plan[selDay]].name);return}
-  if(t.dataset.swap){const o=t.dataset.swap,a=plan[selDay];plan[selDay]=plan[o];plan[o]=a;renderWeek();savePlan();flash("Échangé avec "+DAYS.find(d=>d[0]===o)[1]);return}
-  if(t.id==="reset"){plan={...DEF};renderWeek();savePlan();flash("Semaine type remise");return}
+  if(t.dataset.day){selDay=t.dataset.day;openSheet();return}
+  if(t.id==="sh-close"||t.id==="sheetbg"){closeSheet();return}
+  if(t.dataset.set){plan[selDay]=t.dataset.set;closeSheet();renderWeek();savePlan();flash(DAYS.find(d=>d[0]===selDay)[1]+" : "+SESS[plan[selDay]].name);return}
+  if(t.dataset.swap){const o=t.dataset.swap,a=plan[selDay];plan[selDay]=plan[o];plan[o]=a;closeSheet();renderWeek();savePlan();flash("Échangé avec "+DAYS.find(d=>d[0]===o)[1]);return}
+  if(t.id==="reset"){plan={...DEF};renderWeek();savePlan();flash("Semaine type remise ✓");return}
   if(t.dataset.open){cur=t.dataset.open;location.hash="seance";return}
   if(t.id==="h-go"){cur=plan[todayKey()];location.hash="seance";return}
   if(t.dataset.s){cur=t.dataset.s;renderSess();scrollTo({top:0});return}
