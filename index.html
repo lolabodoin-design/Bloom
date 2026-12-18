@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bloom">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1f1a1d">
+<meta name="claude:search" content="Bloom est une appli de sport personnelle aux couleurs rose, pêche et lilas : planning de la semaine, séances détaillées avec séries à cocher, minuteur de repos, saisie des charges et courbes de progression, plus une page de conseils nutrition et calories. Ressemble à un carnet de musculation mobile girly et coloré.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff5f8,#1b0f17);--card:light-dark(#ffffff,#2a1823);--ink:light-dark(#2b1424,#fbeaf2);--mute:light-dark(#8a6878,#c5a5b5);--pink:#ff4f8b;--peach:#ff9a6b;--lilac:#a98bff;--mint:#2fc79b;--rest:light-dark(#d9c4cf,#5a4350);--line:light-dark(#f6d9e4,#3d2533);--shadow:light-dark(0 8px 24px #ff4f8b22,0 8px 24px #0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,'Plus Jakarta Sans',sans-serif;line-height:1.08;margin:0;font-weight:600}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#1f1a1d;color:#fff;position:relative;overflow:hidden;padding:20px 0 0}
+header svg.blob{position:absolute;right:-60px;top:-40px;width:300px;height:300px;opacity:.35;pointer-events:none}
+header .top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+header h1{font-size:clamp(32px,8vw,44px);font-weight:700;letter-spacing:-1.5px;color:#f4c0d1}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:46px;height:46px;flex:none}
+header .hi{margin:2px 0 0;font-weight:600;opacity:.92}
+#sync{font-size:12px;background:#ffffff33;border-radius:99px;padding:4px 10px;white-space:nowrap}
+nav{position:relative;display:flex;gap:6px;margin-top:18px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;padding:12px 16px;border-radius:18px 18px 0 0;font-weight:800;min-height:46px;opacity:.85}
+nav a.on{background:var(--bg);color:var(--pink);opacity:1}
+nav a{opacity:.7}
+nav svg{width:18px;height:18px}
+</style>
+<header>
+  <svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path fill="#ff9a6b" d="M45,-60C57,-49,64,-33,68,-16C72,2,73,21,64,34C55,48,36,57,17,62C-2,67,-22,68,-38,59C-54,50,-66,31,-70,11C-74,-9,-70,-30,-58,-43C-46,-56,-26,-62,-7,-63C12,-64,33,-71,45,-60Z" transform="translate(110 90)"/><path fill="#a98bff" d="M30,-38C38,-31,43,-20,45,-8C47,4,46,17,39,26C32,35,19,40,5,43C-9,46,-24,47,-34,39C-44,31,-49,14,-48,-1C-47,-16,-40,-30,-29,-37C-18,-44,-3,-45,10,-45C22,-45,22,-45,30,-38Z" transform="translate(150 160)"/><circle cx="60" cy="150" r="10" fill="#fff" opacity=".5"/><circle cx="40" cy="60" r="5" fill="#fff" opacity=".6"/></svg>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#ff4f8b"/><path d="M15 12h10a7 7 0 0 1 0 14H15zM15 26h12a7 7 0 0 1 0 14H15z" fill="none" stroke="#1f1a1d" stroke-width="4" stroke-linejoin="round"/></svg><h1>bloom</h1></div>
+      <span id="sync">Chargement…</span>
+    </div>
+    <nav id="nav">
+      <a href="#semaine" data-v="semaine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semaine</a>
+      <a href="#seance" data-v="seance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>Séance</a>
+      <a href="#progres" data-v="progres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18l5-6 4 3 7-9"/></svg>Progrès</a>
+      <a href="#conseils" data-v="conseils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Conseils</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:22px 0 110px}
+section.view{display:none}section.view.on{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.h2{font-size:24px;margin-bottom:4px}
+.lead{color:var(--mute);margin:4px 0 18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;align-items:center;background:var(--card);border-radius:28px;padding:20px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero small{font-weight:800;color:var(--mute);text-transform:none}
+.hero h2{font-size:clamp(22px,5vw,30px);margin:4px 0 6px}
+.hero p{margin:0 0 14px;color:var(--mute)}
+.ring{position:relative;width:120px;height:120px}
+.ring svg{width:120px;height:120px;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:Unbounded,sans-serif;font-size:28px;font-weight:700;line-height:1}
+.ring .n small{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;color:var(--mute)}
+.big-btn{min-height:50px;border:0;border-radius:99px;padding:0 24px;background:var(--pink);color:#fff;font-weight:800;box-shadow:0 6px 16px #ff4f8b55;transition:transform .15s}
+.big-btn:active{transform:scale(.96)}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.pill{border:0;border-radius:20px;padding:10px 2px 12px;background:var(--c);color:#fff;display:grid;justify-items:center;gap:4px;font-weight:800;transition:transform .15s;position:relative;min-height:84px}
+.pill.rest{background:var(--rest);color:var(--ink)}
+.pill.sel{transform:translateY(-4px);box-shadow:0 8px 18px color-mix(in srgb,var(--c) 45%,transparent)}
+.pill.today::after{content:"";position:absolute;bottom:5px;width:6px;height:6px;border-radius:50%;background:#fff}
+.pill.rest.today::after{background:var(--ink)}
+.pill .d{font-size:14px}
+.pill svg{width:26px;height:26px}
+.pill .ok{position:absolute;top:-6px;right:-4px;width:22px;height:22px;border-radius:50%;background:var(--mint);color:#fff;display:grid;place-content:center;font-size:13px;border:2px solid var(--bg)}
+.dayedit{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow);display:grid;gap:12px}
+.dayedit h3{font-size:22px}
+.dayedit .row{display:flex;flex-wrap:wrap;gap:10px}
+.dayedit select{flex:1 1 200px;min-height:50px;border-radius:16px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-weight:600}
+.ghost{min-height:50px;border-radius:99px;padding:0 20px;background:transparent;border:2px solid var(--pink);color:var(--pink);font-weight:800}
+.warn{background:color-mix(in srgb,var(--peach) 18%,var(--card));border-radius:16px;padding:12px 14px;margin-top:12px;font-size:15px;font-weight:600}
+.elab{margin:0 0 8px;font-size:14px;font-weight:800;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:6px;min-height:44px;border-radius:99px;border:2px solid var(--c);background:transparent;padding:0 14px 0 10px;font-weight:800;font-size:14px}
+.opt svg{width:20px;height:20px;color:var(--c)}
+.opt.on{background:var(--c);color:#fff}.opt.on svg{color:#fff}
+.swap{display:grid;text-align:left;min-height:44px;border-radius:14px;border:0;border-left:6px solid var(--c);background:var(--bg);padding:6px 12px;font-size:13px;line-height:1.3}
+.swap b{font-size:14px}.swap span{color:var(--mute);font-weight:600}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-150%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;font-size:14px;z-index:11;transition:transform .3s}
+#toast.on{transform:translate(-50%,0)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:16px 0 0;font-size:14px;color:var(--mute);font-weight:600}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+</style>
+<main class="wrap">
+<section class="view" id="v-semaine">
+  <div class="hero">
+    <div>
+      <small id="h-day">Aujourd'hui</small>
+      <h2 id="h-title">Séance</h2>
+      <p id="h-goal"></p>
+      <button class="big-btn" id="h-go">C'est parti</button>
+    </div>
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="ringc" cx="60" cy="60" r="50" fill="none" stroke="var(--pink)" stroke-width="14" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" style="transition:stroke-dashoffset .8s"/></svg><div class="n"><span id="ringn">0/0</span><small>séances<br>cette semaine</small></div></div>
+  </div>
+  <h2 class="h2">Ta semaine</h2>
+  <p class="lead">Touche un jour pour changer sa séance ou l’échanger avec un autre jour.</p>
+  <div class="strip" id="strip"></div>
+  <div class="dayedit" id="dayedit"></div>
+  <div id="weekwarn"></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px}
+.chips button{flex:none;min-height:44px;border-radius:99px;border:2px solid var(--c);background:transparent;color:var(--ink);padding:0 16px;font-weight:800}
+.chips button.on{background:var(--c);color:#fff}
+.shead{border-radius:26px;padding:20px;color:#fff;background:var(--c);margin-bottom:16px;position:relative;overflow:hidden}
+.shead h2{font-size:clamp(22px,5vw,30px)}
+.shead p{margin:6px 0 0;font-weight:600;opacity:.95}
+.shead .bar{height:10px;border-radius:99px;background:#ffffff44;margin-top:14px;overflow:hidden}
+.shead .bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s}
+.shead .cnt{font-size:13px;font-weight:800;margin-top:6px;opacity:.9}
+.free{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow);border-left:6px solid var(--c)}
+.free h3{font-size:20px}
+.free p{margin:6px 0 0;color:var(--mute)}
+.ex{background:var(--card);border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);transition:transform .2s}
+.ex.full{outline:3px solid var(--mint)}
+.ex h3{font-size:21px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ex h3 .pr{flex:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;background:var(--peach);color:#fff;padding:3px 10px;border-radius:99px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tags span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--ink)}
+.ex .tip{color:var(--mute);font-size:14px;margin:0 0 10px}
+.ex .adv{font-size:14px;font-weight:700;border-radius:14px;padding:8px 12px;background:var(--bg);margin-bottom:12px}
+.ex .adv.up{background:color-mix(in srgb,var(--mint) 18%,var(--card));color:var(--ink)}
+.how{background:color-mix(in srgb,var(--c) 10%,var(--card));border-radius:16px;padding:0 14px;margin-bottom:12px}
+.how summary{cursor:pointer;font-weight:800;min-height:46px;display:flex;align-items:center;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--c)}
+.how[open] summary::after{content:"−"}
+.how .hl{margin:4px 0 4px;font-weight:800;font-size:14px}
+.how ol,.how ul{margin:0 0 10px;padding-left:20px;font-size:14px}
+.how li{margin-bottom:5px}
+.how .err{font-size:14px;background:var(--card);border-radius:12px;padding:8px 12px;margin:0 0 14px}
+.wt{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.wt .lbl{font-weight:800;color:var(--mute);font-size:14px;flex:1}
+.step{display:flex;align-items:center;background:var(--bg);border-radius:99px;padding:4px}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:22px;font-weight:800;line-height:1}
+.step input{width:82px;text-align:center;border:0;background:transparent;font-family:Unbounded,sans-serif;font-size:22px;font-weight:600}
+.sets{display:grid;gap:8px}
+.set{display:grid;grid-template-columns:70px minmax(0,1fr) 50px;gap:8px;align-items:center;padding:6px 6px 6px 12px;border-radius:16px;background:var(--bg);transition:background .2s}
+.set.done{background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.set span{font-weight:800;font-size:14px;color:var(--mute)}
+.set .rp{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);font-weight:700}
+.set .rp input{width:64px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);text-align:center;font-weight:800}
+.chk{width:44px;height:44px;border-radius:50%;border:3px solid var(--c);background:transparent;display:grid;place-content:center;transition:transform .15s,background .2s}
+.chk svg{width:22px;height:22px;opacity:0;transition:opacity .2s}
+.set.done .chk{background:var(--c);transform:scale(1.06)}
+.set.done .chk svg{opacity:1}
+.ex .save{width:100%;margin-top:12px;min-height:50px;border:0;border-radius:99px;background:var(--c);color:#fff;font-weight:800;transition:transform .15s}
+.ex .save:active{transform:scale(.97)}
+.ex .last{font-size:13px;color:var(--mute);margin-top:8px;text-align:center;font-weight:600}
+.finish{width:100%;min-height:56px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;margin-top:6px}
+.finish.done{background:var(--mint);color:#fff}
+</style>
+<section class="view" id="v-seance">
+  <div class="chips" id="chips"></div>
+  <div id="s-body"></div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.prog{background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--shadow)}
+.prog h3{font-size:18px}
+.prog .big{font-family:Unbounded,sans-serif;font-size:36px;font-weight:700;color:var(--c);line-height:1.1}
+.prog .delta{display:inline-block;font-weight:800;font-size:13px;background:color-mix(in srgb,var(--mint) 20%,transparent);color:var(--ink);padding:3px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.prog svg{width:100%;height:90px;display:block;margin:8px 0}
+.prog details{font-size:14px}
+.prog summary{cursor:pointer;font-weight:800;color:var(--mute);min-height:32px}
+.prog li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:2px 0}
+.prog ul{list-style:none;padding:0;margin:6px 0 0}
+.prog .x{border:0;background:none;color:var(--mute);min-width:36px;min-height:36px;font-size:18px}
+.backup{margin-top:20px;background:var(--card);border-radius:24px;padding:4px 16px 16px;box-shadow:var(--shadow)}
+.backup summary{cursor:pointer;font-weight:800;min-height:46px;display:flex;align-items:center}
+.backup p{font-size:14px;color:var(--mute)}
+.backup textarea{width:100%;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:10px;font-size:16px;margin-bottom:10px}
+.empty{background:var(--card);border-radius:24px;padding:24px;text-align:center;color:var(--mute);box-shadow:var(--shadow);font-weight:600}
+</style>
+<section class="view" id="v-progres">
+  <h2 class="h2">Ta progression</h2>
+  <p class="lead">Chaque poids enregistré arrive ici. Le but : une courbe qui monte doucement.</p>
+  <div class="pgrid" id="progs"></div>
+  <details class="backup"><summary>Sauvegarder ou restaurer mes données</summary>
+    <p>Tes charges sont gardées dans ce téléphone. Copie-les de temps en temps et colle-les dans tes Notes, ou envoie-les-moi pour faire le point.</p>
+    <button class="big-btn" id="bk-copy">Copier mes données</button>
+    <p style="margin-top:14px">Pour restaurer (nouveau téléphone…), colle ta sauvegarde ici :</p>
+    <textarea id="bk-in" rows="3" aria-label="Sauvegarde à restaurer"></textarea>
+    <button class="ghost" id="bk-load">Restaurer</button>
+    <p id="bk-msg" class="note"></p>
+  </details>
+</section>
+
+<style>
+.kcal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+@media(max-width:560px){.kcal{grid-template-columns:minmax(0,1fr)}}
+.kcal div{border-radius:24px;padding:16px;background:var(--card);box-shadow:var(--shadow)}
+.kcal div.me{background:var(--pink);color:#fff;transform:scale(1.03)}
+.kcal small{display:block;font-weight:800;font-size:13px;opacity:.85}
+.kcal strong{display:block;font-family:Unbounded,sans-serif;font-size:30px;font-weight:700;margin:4px 0}
+.kcal p{margin:0;font-size:14px}
+.note{font-size:13px;color:var(--mute);font-weight:600}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px}
+.tip-c{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow);border-top:8px solid var(--c)}
+.tip-c h3{font-size:21px;margin-bottom:6px}
+.tip-c ul{padding-left:18px;margin:0}
+.tip-c li{margin-bottom:6px;font-size:15px}
+.scale{display:grid;gap:8px;margin-top:8px}
+.scale div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--bg);font-size:14px;font-weight:700}
+.scale b{color:var(--pink)}
+</style>
+<section class="view" id="v-conseils">
+  <h2 class="h2">Tes repères</h2>
+  <p class="lead">Rester fine et tonique en développant tes fessiers : manger à peu près ce que tu dépenses, bien t'entraîner, et être patiente.</p>
+  <div class="kcal">
+    <div><small>Sèche</small><strong>1 600-1 700</strong><p>Pour perdre du gras. Pas maintenant : ça freine les fessiers.</p></div>
+    <div class="me"><small>Recompo · ton objectif</small><strong>≈ 1 850</strong><p>Rester fine et construire doucement.</p></div>
+    <div><small>Maintien estimé</small><strong>1 900-2 000</strong><p>Ce que tu dépenses sans doute vraiment.</p></div>
+  </div>
+  <p class="note">Ta Garmin annonce environ 1 724 kcal par jour, mais tu as perdu du poids en mangeant autour de 1 700-1 800 : ta vraie dépense est sans doute plus haute. C'est ta balance qui tranche.</p>
+
+  <div class="tips">
+    <div class="tip-c" style="--c:var(--pink)"><h3>Manges-tu juste ?</h3><p style="margin:0 0 6px;font-size:15px">Pèse-toi 2-3 fois par semaine à jeun et regarde la moyenne. Après 3-4 semaines :</p>
+      <div class="scale"><div>Poids stable <b>Tu gardes</b></div><div>Taille qui monte <b>−100 kcal/j</b></div><div>Poids qui baisse, charges bloquées <b>+100 kcal/j</b></div></div>
+    </div>
+    <div class="tip-c" style="--c:var(--peach)"><h3>Protéines et glucides</h3><ul>
+      <li>110-130 g de protéines par jour : c'est déjà parfait, inutile d'en ajouter.</li>
+      <li>Avant une séance fessiers : skyr + banane + flocons d'avoine, ou une tartine de pain complet avec du miel.</li>
+      <li>Si tu as du mal à monter tes calories, garde 110 g de protéines et ajoute des glucides.</li></ul></div>
+    <div class="tip-c" style="--c:var(--lilac)"><h3>Sorties et repas plaisir</h3><ul>
+      <li>2 repas plaisir par semaine, c'est OK : c'est la moyenne de la semaine qui compte.</li>
+      <li>Un repas, pas une journée entière.</li>
+      <li>Ne te prive pas avant : un déjeuner protéiné et léger suffit.</li>
+      <li>Pas de grosse soirée arrosée la veille d'une séance fessiers.</li></ul></div>
+    <div class="tip-c" style="--c:var(--pink)"><h3>Fessiers, pas ischios</h3><ul>
+      <li>Hip thrust : menton rentré, hanches tout en haut, pause, sans cambrer.</li>
+      <li>Relevé de buste : boudin au haut des cuisses, pieds vers l'extérieur, dos un peu arrondi.</li>
+      <li>Tirage poulie : genoux un peu pliés, pas trop bas, serre fort en haut.</li>
+      <li>Tu sens l'arrière des cuisses ? Baisse le poids et serre les fesses.</li></ul></div>
+    <div class="tip-c" style="--c:var(--mint)"><h3>Progresser</h3><ul>
+      <li>Haut de la fourchette atteint sur toutes les séries → un peu plus lourd, et tu repars en bas.</li>
+      <li>+5 kg au hip thrust, le plus petit cran ailleurs.</li>
+      <li>1-2 reps en réserve à chaque série.</li>
+      <li>Une semaine plus légère toutes les 6-8 semaines, 48 h entre deux séances fessiers.</li></ul></div>
+    <div class="tip-c" style="--c:var(--peach)"><h3>Genou, sommeil et le reste</h3><ul>
+      <li>Genou : gêne légère OK, vraie douleur = tu changes d'exercice. Si ça revient souvent, un kiné.</li>
+      <li>7 à 9 h de sommeil : c'est la nuit que le muscle se construit.</li>
+      <li>Cardio doux ; tes 12 000-14 000 pas comptent déjà beaucoup.</li>
+      <li>Créatine (optionnel) : 3-5 g par jour, tous les jours.</li>
+      <li>Patience : les vrais changements se voient en 3 à 6 mois.</li></ul></div>
+  </div>
+</section>
+</main>
+
+<style>
+#timer{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px #0004;transition:transform .3s;z-index:9;font-weight:800}
+#timer.on{transform:translate(-50%,0)}
+#timer .t{font-family:Unbounded,sans-serif;font-size:26px;font-weight:700;min-width:70px}
+#timer button{min-height:44px;border:0;border-radius:99px;padding:0 14px;background:var(--pink);color:#fff;font-weight:800}
+#timer.end{background:var(--mint);color:#fff}
+.conf{position:fixed;pointer-events:none;z-index:10;font-size:20px;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+</style>
+<div id="toast" role="status"></div>
+<div id="timer" role="status"><span>Repos</span><span class="t" id="tt">0:00</span><button id="t-add">+30 s</button><button id="t-stop">Fini</button></div>
+
+<script>
+{
+const IC={
+  peach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 7c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7z"/><path d="M12 7v14M12 7c0-2 1-4 4-4"/></svg>',
+  slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h4l2-4 3 8 2-4h7"/></svg>',
+  arm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg>'
+};
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const SESS={
+  fa:{name:"Fessiers lourd",c:"var(--pink)",ic:"peach",goal:"Ta séance challenge : bats ton carnet, une rep ou un peu de poids en plus.",free:[["Échauffement · 7-8 min","1. 5 min de vélo ou de marche inclinée, tranquille. 2. Activation : 15 ponts fessiers au sol (pause 1 s en haut), 15 pas latéraux avec élastique de chaque côté, 10 relevés de buste à vide. 3. Séries d'approche au hip thrust : 10 reps à ~50 % de ta charge, puis 5 reps à ~75 %. Ensuite, tes vraies séries."]],ex:[
+    {id:"ht",n:"Hip thrust machine",s:4,r:[6,10],rest:150,w:150,inc:5,tip:"Pause 1 s en haut, menton rentré, sans cambrer."},
+    {id:"rb",n:"Relevé de buste fessiers",s:4,r:[8,12],rest:90,w:25,inc:2.5,tip:"Disque contre la poitrine. Pieds vers l'extérieur, dos un peu arrondi, serre les fesses."},
+    {id:"kb",n:"Kickback poulie, buste penché",s:3,r:[10,15],rest:60,w:null,inc:2.5,tip:"Par jambe. Le buste penché étire la fesse au départ."},
+    {id:"ab",n:"Abduction, buste penché",s:3,r:[12,20],rest:60,w:75,inc:2.5,tip:"Contrôle la descente, pas besoin du poids max."}]},
+  fb:{name:"Fessiers lent",c:"var(--peach)",ic:"slow",goal:"Plus léger, plus long : descente 3 s, pause 2 s en haut. Ça doit brûler.",free:[["Échauffement · 6-7 min","1. 5 min de vélo ou de marche inclinée. 2. Activation : 15 ponts fessiers au sol, 15 pas latéraux avec élastique de chaque côté. 3. Une série d'approche de 10 reps au hip thrust à ~50 % de ta charge."]],ex:[
+    {id:"htl",n:"Hip thrust lent",s:3,r:[12,15],rest:90,w:105,inc:5,tip:"≈70 % du mardi. Descente 3 s, pause 2 s en serrant fort."},
+    {id:"pt",n:"Tirage poulie entre les jambes",s:3,r:[12,15],rest:60,w:40,inc:2.5,tip:"Genoux un peu pliés, pieds écartés, serre fort en haut."},
+    {id:"rbl",n:"Relevé de buste léger",s:3,r:[10,15],rest:60,w:null,inc:2.5,tip:"Sur une jambe, ou à deux jambes plus léger."},
+    {id:"kb2",n:"Kickback",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Machine ou poulie, par jambe."},
+    {id:"ab2",n:"Abduction",s:3,r:[15,20],rest:60,w:70,inc:2.5,tip:"Finis en beauté : contrôle chaque rep."}]},
+  cardio:{name:"Cardio + abdos",c:"var(--lilac)",ic:"heart",goal:"Cardio doux pour rester sèche sans fatiguer tes fessiers.",free:[
+    ["Cardio 30-40 min","Marche inclinée ou vélo, à un rythme où tu peux parler. Pas d'intense la veille d'une séance fessiers."],
+    ["Abdos bas du ventre","Ta routine pilates. Envoie-la-moi dans le chat : je l'ajoute ici et je la booste."]],ex:[]},
+  haut:{name:"Haut du corps",c:"var(--mint)",ic:"arm",goal:"Poids légers : tonifier sans prendre de volume. + cardio et abdos.",free:[
+    ["Cardio 20-30 min","Doux, comme le lundi."],
+    ["Ta vidéo haltères","Envoie-moi les mouvements : je les ajoute ici avec séries et charges."],
+    ["Abdos","Ta routine bas du ventre."]],ex:[
+    {id:"td",n:"Tirage dos",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Léger, mouvement contrôlé."},
+    {id:"pec",n:"Machine pecs",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Léger, mouvement contrôlé."}]},
+  repos:{name:"Repos",c:"var(--rest)",ic:"moon",goal:"Tes muscles se construisent pendant le repos. Dors bien, mange tes protéines.",free:[["Repos","Tes pas du quotidien suffisent."]],ex:[]}
+};
+const DAYS=[["lun","Lundi"],["mar","Mardi"],["mer","Mercredi"],["jeu","Jeudi"],["ven","Vendredi"],["sam","Samedi"],["dim","Dimanche"]];
+const DEF={lun:"cardio",mar:"fa",mer:"haut",jeu:"repos",ven:"cardio",sam:"fb",dim:"repos"};
+const ALL={};for(const k in SESS)for(const e of SESS[k].ex)ALL[e.id]={...e,c:SESS[k].c};
+
+const HOW={
+ ht:{do:["Haut du dos calé sur le coussin, juste sous les omoplates. Pieds à plat, écartés largeur de hanches, un peu tournés vers l'extérieur.","Règle tes pieds pour qu'en haut du mouvement tes tibias soient bien verticaux.","Pousse dans les talons et monte les hanches jusqu'à ce que ton corps soit aligné des épaules aux genoux.","Tiens 1 seconde en serrant fort les fesses, puis redescends en contrôlant, sans poser complètement."],glute:["Menton rentré, regard vers tes genoux : ça bloque la cambrure et oblige les fesses à finir le mouvement.","Bascule le bassin vers l'arrière en haut, comme si tu voulais rentrer le nombril vers le menton.","Pousse les genoux légèrement vers l'extérieur.","Si tu sens l'arrière des cuisses, tes pieds sont trop loin : rapproche-les."],err:"Monter trop haut en cambrant : ce sont tes lombaires qui travaillent, pas tes fessiers."},
+ rb:{do:["Règle le boudin au niveau du haut des cuisses, pour pouvoir plier franchement aux hanches.","Pieds tournés vers l'extérieur, disque ou haltère contre la poitrine.","Descends en arrondissant légèrement le haut du dos.","Remonte en serrant les fesses et arrête-toi quand ton corps est aligné."],glute:["Pousse les genoux vers l'extérieur contre l'appui pendant tout le mouvement.","Pense « je pousse mes hanches dans le boudin », pas « je relève mon dos ».","Garde le dos légèrement arrondi : c'est ce qui enlève le travail des lombaires et des ischios.","Tiens 1 seconde en haut en serrant."],err:"Dos bien droit et monter au-dessus de l'alignement : le bas du dos et les ischios prennent le dessus."},
+ kb:{do:["Bracelet de cheville sur la poulie basse, mains sur la machine.","Penche le buste vers l'avant, environ à 45°, genou d'appui légèrement fléchi.","Pousse la jambe vers l'arrière et un peu vers l'extérieur, jusqu'à sentir la fesse se contracter.","Reviens lentement en laissant la jambe passer devant toi pour étirer la fesse."],glute:["Le buste penché étire la fesse au départ : c'est là que le muscle travaille le plus.","Ne monte pas la jambe trop haut : dès que tu cambres, ce sont les lombaires qui travaillent.","Pointe légèrement le pied vers l'extérieur.","Garde le bassin face à la machine, sans tourner."],err:"Balancer la jambe avec élan et cambrer en haut : la fesse ne fait presque rien."},
+ ab:{do:["Assise sur la machine, coussins contre l'extérieur des genoux.","Penche le buste vers l'avant, mains sur les poignées ou le siège.","Écarte les cuisses au maximum, tiens 1 seconde.","Reviens lentement, sans laisser les plaques se toucher."],glute:["Le buste penché fait travailler le haut et l'arrière de la fesse (l'effet « rebondi »).","Pousse avec l'extérieur des genoux, pas avec les pieds.","Contrôle la descente sur 2 secondes.","Mieux vaut moins lourd et une contraction franche que le poids max."],err:"Mettre toute la charge et faire des petits mouvements avec élan."},
+ htl:{do:["Même position que le hip thrust lourd.","Descends en 3 secondes.","Remonte et tiens 2 secondes en haut, en serrant aussi fort que possible.","Option B-stance : un pied à plat, l'autre avancé sur le talon, orteils relevés ; la jambe arrière pousse."],glute:["Le temps sous tension compte plus que le poids : ça doit brûler.","Menton rentré et bassin basculé en haut, comme le mardi.","En B-stance, pousse dans le talon de la jambe arrière, l'autre ne fait qu'équilibrer."],err:"Accélérer quand ça brûle : c'est justement la partie utile."},
+ pt:{do:["Dos à la poulie basse, corde entre les jambes, pieds plus larges que les hanches.","Genoux un peu pliés (20-30°).","Recule les fesses en penchant le buste, dos droit, jusqu'à sentir l'étirement des fesses.","Redresse-toi en poussant les hanches vers l'avant et serre fort 1-2 secondes en haut."],glute:["Pense « je ferme une porte avec mes fesses ».","Ne descends pas trop bas : arrête-toi à l'étirement des fesses, pas de l'arrière des cuisses.","Pointes de pieds légèrement vers l'extérieur.","Les bras restent tendus et ne tirent pas."],err:"Jambes trop tendues et descente trop basse : les ischios font tout le travail."},
+ rbl:{do:["Même réglage que le relevé de buste du mardi.","Version une jambe : l'autre jambe pliée derrière, sans appui.","Ou à deux jambes, sans charge ou très léger.","Monte en serrant les fesses, tiens 1 seconde."],glute:["Mêmes repères : dos un peu arrondi, genoux vers l'extérieur.","Sur une jambe, la fesse travaille seule : idéal pour sentir le muscle.","Contrôle la descente."],err:"Remonter en cambrant au-dessus de l'alignement."},
+ kb2:{do:["À la machine kickback : genou ou pied sur l'appui, selon le modèle. Sinon, même technique qu'à la poulie.","Buste penché, dos neutre.","Pousse la jambe vers l'arrière jusqu'à la contraction de la fesse.","Reviens lentement."],glute:["Petite amplitude en haut, sans cambrer.","Tiens 1 seconde en haut.","Pousse avec le talon, pas avec la pointe du pied."],err:"Cambrer pour aller plus haut."},
+ ab2:{do:["Même technique que le mardi.","Tu peux alterner : une série buste penché, une série buste droit."],glute:["Buste penché = haut de la fesse, buste droit = côté de la hanche.","Finis la dernière série avec quelques demi-reps en position écartée."],err:"Aller trop vite et perdre la contraction."},
+ td:{do:["Assise, cuisses calées, prise un peu plus large que les épaules.","Poitrine sortie, épaules basses.","Tire la barre vers le haut de la poitrine en ramenant les coudes vers le bas.","Remonte lentement."],glute:["Ici on ne cible pas les fessiers : léger, pour tonifier le dos et la posture sans volume."],err:"Tirer avec les bras et se pencher en arrière."},
+ pec:{do:["Dos collé au dossier, poignées à hauteur de poitrine.","Ramène les bras devant toi en arc de cercle, coudes légèrement fléchis.","Serre 1 seconde, reviens lentement."],glute:["Ici on ne cible pas les fessiers : léger, 12-15 reps, pour tonifier sans volume."],err:"Charger trop lourd et décoller le dos."}
+};
+let plan={...DEF},logs=[],cur=null,selDay=null,db=null,drafts={};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date());
+const dayIdx=()=>(new Date().getDay()+6)%7;
+const todayKey=()=>DAYS[dayIdx()][0];
+const weekDates=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()-dayIdx());return DAYS.map((_,i)=>ymd(new Date(m.getFullYear(),m.getMonth(),m.getDate()+i)))};
+const fmtD=s=>{const [y,m,d]=s.split("-");return d+"/"+m};
+const kg=n=>String(n).replace(".",",")+" kg";
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function lsGet(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+const repsOf=s=>(String(s).match(/\d+/g)||[]).map(Number);
+const exLogs=id=>logs.filter(x=>x.ex===id).sort((a,b)=>a.ts-b.ts);
+const lastLog=id=>{const l=exLogs(id);return l[l.length-1]};
+const doneOn=(sess,date)=>logs.some(x=>x.ex==="_done_"+sess&&x.date===date);
+function advice(e,l){
+  if(!l)return {w:e.w,t:e.w?"Poids de départ : "+kg(e.w)+". Ajuste si besoin.":"Choisis un poids où tu finis avec 1-2 reps en réserve."};
+  const r=repsOf(l.reps);
+  if(r.length>=e.s&&r.every(x=>x>=e.r[1])){const w=+(l.w+e.inc).toFixed(1);return {w,t:"Haut de fourchette atteint la dernière fois : on passe à "+kg(w)+" !",up:1}}
+  if(r.length&&r.some(x=>x<e.r[0]))return {w:l.w,t:"Garde "+kg(l.w)+" et vise au moins "+e.r[0]+" reps partout."};
+  return {w:l.w,t:"Garde "+kg(l.w)+" et essaie de gagner 1 rep sur une série."};
+}
+function draft(e){if(!drafts[e.id]){const a=advice(e,lastLog(e.id));drafts[e.id]={w:a.w??"",reps:Array(e.s).fill(String(e.r[1])),done:Array(e.s).fill(false)}}return drafts[e.id]}
+
+/* ---- Semaine ---- */
+function renderWeek(){
+  const tk=todayKey(),wd=weekDates();
+  if(!selDay)selDay=tk;
+  const ts=SESS[plan[tk]]||SESS.repos;
+  $("h-day").textContent="Aujourd'hui · "+DAYS[dayIdx()][1];
+  $("h-title").textContent=ts.name;$("h-title").style.color=plan[tk]==="repos"?"":ts.c;
+  $("h-goal").textContent=ts.goal;
+  $("h-go").style.display=plan[tk]==="repos"?"none":"";$("h-go").style.background=ts.c;
+  const planned=DAYS.filter(d=>plan[d[0]]!=="repos"),done=planned.filter(d=>doneOn(plan[d[0]],wd[DAYS.indexOf(d)])).length;
+  $("ringn").textContent=done+"/"+planned.length;
+  $("ringc").style.strokeDashoffset=314-314*(planned.length?done/planned.length:0);
+  $("strip").innerHTML=DAYS.map(([k,l],i)=>{const s=SESS[plan[k]]||SESS.repos,ok=plan[k]!=="repos"&&doneOn(plan[k],wd[i]);
+    return `<button class="pill${plan[k]==="repos"?" rest":""}${k===tk?" today":""}${k===selDay?" sel":""}" style="--c:${s.c}" data-day="${k}" aria-label="${l} : ${esc(s.name)}"><span class="d">${l.slice(0,3)}</span>${IC[s.ic]}${ok?'<span class="ok">✓</span>':""}</button>`}).join("");
+  const sd=DAYS.find(d=>d[0]===selDay),s=SESS[plan[selDay]];
+  $("dayedit").innerHTML=`<h3 style="color:${plan[selDay]==="repos"?"inherit":s.c}">${sd[1]} · ${esc(s.name)}</h3>
+  <div><p class="elab">Faire autre chose ce jour-là</p><div class="opts">${Object.keys(SESS).map(x=>`<button class="opt${x===plan[selDay]?" on":""}" data-set="${x}" style="--c:${SESS[x].c}">${IC[SESS[x].ic]}${esc(SESS[x].name)}</button>`).join("")}</div></div>
+  <div><p class="elab">Ou échanger avec un autre jour</p><div class="opts">${DAYS.filter(d=>d[0]!==selDay).map(([k,l])=>`<button class="swap" data-swap="${k}" style="--c:${SESS[plan[k]].c}"><b>${l.slice(0,3)}</b><span>${esc(SESS[plan[k]].name)}</span></button>`).join("")}</div></div>
+  <div class="row">${plan[selDay]!=="repos"?`<button class="big-btn" data-open="${plan[selDay]}" style="background:${s.c}">Voir la séance</button>`:""}<button class="ghost" id="reset">Remettre ma semaine type</button></div>`;
+  const seq=DAYS.map(d=>plan[d[0]]),bad=[];
+  for(let i=0;i<7;i++){const a=seq[i],b=seq[(i+1)%7];if(/^f[ab]$/.test(a)&&/^f[ab]$/.test(b))bad.push(DAYS[i][1]+" et "+DAYS[(i+1)%7][1])}
+  const nf=seq.filter(x=>/^f[ab]$/.test(x)).length;let w="";
+  if(bad.length)w+=`<div class="warn">Deux séances fessiers de suite (${esc(bad.join(", "))}) : garde au moins 48 h entre les deux.</div>`;
+  if(nf<2)w+=`<div class="warn">Moins de 2 séances fessiers cette semaine : si tu peux, garde-en 2, c'est ce qui fait progresser.</div>`;
+  $("weekwarn").innerHTML=w;
+  $("legend").innerHTML=Object.keys(SESS).map(k=>`<span style="--c:${SESS[k].c}">${esc(SESS[k].name)}</span>`).join("");
+}
+
+/* ---- Séance ---- */
+function renderChips(){$("chips").innerHTML=Object.keys(SESS).filter(k=>k!=="repos").map(k=>`<button data-s="${k}" style="--c:${SESS[k].c}" class="${k===cur?"on":""}">${esc(SESS[k].name)}</button>`).join("")}
+function exHTML(e,c){
+  const l=lastLog(e.id),a=advice(e,l),d=draft(e),best=exLogs(e.id).reduce((m,x)=>Math.max(m,x.w),0),full=d.done.every(Boolean);
+  return `<div class="ex${full?" full":""}" id="ex-${e.id}" style="--c:${c}">
+  <h3><span>${esc(e.n)}</span>${best?`<span class="pr">Record ${kg(best)}</span>`:""}</h3>
+  <div class="tags"><span>${e.s} séries</span><span>${e.r[0]}-${e.r[1]} reps</span><span>Repos ${mmss(e.rest)}</span></div>
+  <p class="tip">${esc(e.tip)}</p>
+  ${HOW[e.id]?`<details class="how"><summary>Comment bien le faire</summary><p class="hl">Les étapes</p><ol>${HOW[e.id].do.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="hl">Pour bien cibler tes fessiers</p><ul>${HOW[e.id].glute.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="err"><b>Erreur fréquente :</b> ${esc(HOW[e.id].err)}</p></details>`:""}
+  <div class="adv${a.up?" up":""}">${esc(a.t)}</div>
+  <div class="wt"><span class="lbl">Poids (kg)</span><div class="step"><button data-w="-" data-ex="${e.id}" aria-label="Moins de poids">−</button><input id="w-${e.id}" inputmode="decimal" value="${esc(d.w)}" aria-label="Poids en kg"><button data-w="+" data-ex="${e.id}" aria-label="Plus de poids">+</button></div></div>
+  <div class="sets">${d.reps.map((r,i)=>`<div class="set${d.done[i]?" done":""}"><span>Série ${i+1}</span><label class="rp"><input id="r-${e.id}-${i}" inputmode="numeric" value="${esc(r)}" aria-label="Reps série ${i+1}">reps</label><button class="chk" data-chk="${e.id}" data-i="${i}" aria-label="Série ${i+1} faite">${CHECK}</button></div>`).join("")}</div>
+  <button class="save" data-save="${e.id}">Enregistrer l'exercice</button>
+  <div class="last">${l?`Dernière fois (${fmtD(l.date)}) : ${kg(l.w)} · ${esc(l.reps)}`:"Première fois : à toi de jouer"}</div></div>`;
+}
+function renderSess(){
+  if(!cur)cur=plan[todayKey()]!=="repos"?plan[todayKey()]:"fa";
+  const s=SESS[cur];renderChips();
+  const tot=s.ex.reduce((n,e)=>n+e.s,0),dn=s.ex.reduce((n,e)=>n+draft(e).done.filter(Boolean).length,0),fin=doneOn(cur,today());
+  let h=`<div class="shead" style="--c:${s.c}"><h2>${esc(s.name)}</h2><p>${esc(s.goal)}</p>${tot?`<div class="bar"><i style="width:${tot?dn/tot*100:0}%"></i></div><div class="cnt">${dn} / ${tot} séries faites</div>`:""}</div>`;
+  h+=(s.free||[]).map(([t,p])=>`<div class="free" style="--c:${s.c}"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join("");
+  h+=s.ex.map(e=>exHTML(e,s.c)).join("");
+  h+=`<button class="finish${fin?" done":""}" id="finish">${fin?"Séance terminée aujourd'hui ✓":"J'ai fini ma séance"}</button>`;
+  $("s-body").innerHTML=h;
+}
+function refreshHead(){const s=SESS[cur],tot=s.ex.reduce((n,e)=>n+e.s,0);if(!tot)return;const dn=s.ex.reduce((n,e)=>n+draft(e).done.filter(Boolean).length,0);const b=document.querySelector(".shead .bar i"),c=document.querySelector(".shead .cnt");if(b)b.style.width=dn/tot*100+"%";if(c)c.textContent=dn+" / "+tot+" séries faites"}
+
+/* ---- Progrès ---- */
+function spark(l,c){
+  const ws=l.map(x=>x.w),mn=Math.min(...ws),mx=Math.max(...ws),W=300,H=90,p=10;
+  const pts=l.map((x,i)=>[l.length<2?W/2:p+i*(W-2*p)/(l.length-1),mx===mn?H/2:H-p-(x.w-mn)/(mx-mn)*(H-2*p)]);
+  const path=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${path} L${pts[pts.length-1][0]} ${H} L${pts[0][0]} ${H}Z" fill="${c}" opacity=".15"/><path d="${path}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="${c}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`;
+}
+function renderProg(){
+  const ids=Object.keys(ALL).filter(id=>logs.some(l=>l.ex===id));
+  if(!ids.length){$("progs").innerHTML=`<div class="empty">Rien encore ! Enregistre tes poids pendant ta prochaine séance et tes courbes vont apparaître ici.</div>`;return}
+  $("progs").innerHTML=ids.map(id=>{const e=ALL[id],l=exLogs(id),last=l[l.length-1],d=+(last.w-l[0].w).toFixed(1);
+    return `<div class="prog" style="--c:${e.c}"><h3>${esc(e.n)}</h3><div><span class="big">${kg(last.w)}</span>${d>0?`<span class="delta">+${kg(d)}</span>`:""}</div>${spark(l.slice(-12),e.c)}
+    <details><summary>Historique (${l.length})</summary><ul>${l.slice().reverse().map(x=>`<li><span>${fmtD(x.date)} · ${kg(x.w)} · ${esc(x.reps)}</span><button class="x" data-del="${esc(x.k)}" aria-label="Supprimer">×</button></li>`).join("")}</ul></details></div>`}).join("");
+}
+
+/* ---- Vues ---- */
+function view(){const h=location.hash.slice(1);return ["semaine","seance","progres","conseils"].includes(h)?h:"semaine"}
+function show(){const v=view();document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));if(v==="seance")renderSess();if(v==="progres")renderProg();if(v==="semaine")renderWeek()}
+
+/* ---- Données ---- */
+async function savePlan(){lsSet("coach_plan",plan);if(db){try{await db.doc("config/planning").set({...plan})}catch(e){}}}
+async function addLog(o){logs.push(o);lsSet("coach_logs",logs);if(db){try{await db.doc("logs/"+o.k).set(o)}catch(e){$("sync").textContent="Gardé sur ce téléphone"}}}
+async function delLog(k){logs=logs.filter(x=>x.k!==k);lsSet("coach_logs",logs);renderProg();renderWeek();if(db){try{await db.doc("logs/"+k).delete()}catch(e){}}}
+
+/* ---- Minuteur ---- */
+let tEnd=0,tInt=null;
+const left=()=>Math.round((tEnd-Date.now())/1000);
+function tick(){const l=left();$("tt").textContent=mmss(Math.max(0,l));if(l<=0){clearInterval(tInt);tInt=null;$("timer").classList.add("end");$("tt").textContent="Go !";try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}}
+function run(){clearInterval(tInt);tick();tInt=setInterval(tick,500)}
+function startTimer(s){tEnd=Date.now()+s*1000;$("timer").classList.remove("end");$("timer").classList.add("on");run()}
+function stopTimer(){clearInterval(tInt);tInt=null;$("timer").classList.remove("on","end")}
+$("t-stop").onclick=stopTimer;$("t-add").onclick=()=>{tEnd=Math.max(tEnd,Date.now())+30000;$("timer").classList.remove("end");run()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tInt)tick()});
+
+let tT;function flash(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),1800)}
+function burst(el){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const r=el.getBoundingClientRect();const cols=["#ff4f8b","#ff9a6b","#a98bff","#2fc79b"];for(let i=0;i<14;i++){const s=document.createElement("span");s.className="conf";s.textContent=i%3?"●":"♥";s.style.color=cols[i%4];s.style.left=r.left+r.width/2+"px";s.style.top=r.top+"px";s.style.setProperty("--dx",(Math.random()*200-100)+"px");s.style.setProperty("--dy",(-Math.random()*140-40)+"px");s.style.setProperty("--r",Math.random()*360+"deg");document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}}
+
+/* ---- Événements ---- */
+document.addEventListener("change",e=>{if(e.target.id==="daysel"){plan[selDay]=e.target.value;renderWeek();savePlan()}});
+document.addEventListener("input",e=>{
+  let m=e.target.id.match(/^w-(.+)$/);if(m&&ALL[m[1]]){draft(ALL[m[1]]).w=e.target.value;return}
+  m=e.target.id.match(/^r-(.+)-(\d+)$/);if(m&&ALL[m[1]])draft(ALL[m[1]]).reps[+m[2]]=e.target.value;
+});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.day){selDay=t.dataset.day;renderWeek();return}
+  if(t.dataset.set){plan[selDay]=t.dataset.set;renderWeek();savePlan();flash(DAYS.find(d=>d[0]===selDay)[1]+" : "+SESS[plan[selDay]].name);return}
+  if(t.dataset.swap){const o=t.dataset.swap,a=plan[selDay];plan[selDay]=plan[o];plan[o]=a;renderWeek();savePlan();flash("Échangé avec "+DAYS.find(d=>d[0]===o)[1]);return}
+  if(t.id==="reset"){plan={...DEF};renderWeek();savePlan();flash("Semaine type remise");return}
+  if(t.dataset.open){cur=t.dataset.open;location.hash="seance";return}
+  if(t.id==="h-go"){cur=plan[todayKey()];location.hash="seance";return}
+  if(t.dataset.s){cur=t.dataset.s;renderSess();scrollTo({top:0});return}
+  if(t.dataset.w){const e2=ALL[t.dataset.ex],d=draft(e2),v=parseFloat(String(d.w).replace(",","."))||0,n=Math.max(0,+(v+(t.dataset.w==="+"?e2.inc:-e2.inc)).toFixed(1));d.w=n;$("w-"+e2.id).value=n;return}
+  if(t.dataset.chk){const e2=ALL[t.dataset.chk],d=draft(e2),i=+t.dataset.i;d.done[i]=!d.done[i];const row=t.closest(".set");row.classList.toggle("done",d.done[i]);t.closest(".ex").classList.toggle("full",d.done.every(Boolean));refreshHead();if(d.done[i]){const last=d.done.every(Boolean);if(!last)startTimer(e2.rest);else stopTimer()}return}
+  if(t.dataset.save){const e2=ALL[t.dataset.save],d=draft(e2),w=parseFloat(String(d.w).replace(",","."));
+    if(!(w>=0)){$("w-"+e2.id).focus();return}
+    const idx=d.done.some(Boolean)?d.done.map((x,i)=>x?i:-1).filter(i=>i>=0):d.reps.map((_,i)=>i);
+    const reps=idx.map(i=>repsOf(d.reps[i])[0]).filter(n=>n>0).join("-");if(!reps)return;
+    const prev=exLogs(e2.id).reduce((m,x)=>Math.max(m,x.w),0);
+    burst(t);addLog({k:Date.now()+"-"+e2.id,ex:e2.id,date:today(),w,reps,ts:Date.now()});
+    delete drafts[e2.id];t.textContent=w>prev&&prev?"Nouveau record ! ✓":"Enregistré ✓";
+    setTimeout(()=>{const y=scrollY;renderSess();scrollTo({top:y})},900);return}
+  if(t.id==="finish"){if(doneOn(cur,today()))return;burst(t);addLog({k:Date.now()+"-_done_"+cur,ex:"_done_"+cur,date:today(),w:0,reps:"",ts:Date.now()});stopTimer();const y=scrollY;renderSess();scrollTo({top:y});renderWeek();return}
+  if(t.id==="bk-copy"){const txt=JSON.stringify({plan,logs});navigator.clipboard.writeText(txt).then(()=>{$("bk-msg").textContent="Copié ✓ ("+logs.length+" entrées)"},()=>{$("bk-in").value=txt;$("bk-in").select();$("bk-msg").textContent="Sélectionne le texte ci-dessus et copie-le."});return}
+  if(t.id==="bk-load"){try{const o=JSON.parse($("bk-in").value);if(!Array.isArray(o.logs))throw 0;const ks=new Set(logs.map(x=>x.k));o.logs.forEach(x=>{if(x&&x.k&&!ks.has(x.k)){logs.push(x);if(db)db.doc("logs/"+x.k).set(x).catch(()=>{})}});if(o.plan){plan={...DEF,...o.plan};savePlan()}lsSet("coach_logs",logs);$("bk-msg").textContent="Restauré ✓";$("bk-in").value="";renderProg()}catch(e){$("bk-msg").textContent="Ce texte n'est pas une sauvegarde Bloom."}return}
+  if(t.dataset.del){delLog(t.dataset.del)}
+});
+addEventListener("hashchange",show);
+
+plan={...DEF,...lsGet("coach_plan",{})};logs=lsGet("coach_logs",[]);
+const h=window.claude?.hot;
+if(h)h.snapshot(()=>({drafts,cur,selDay}));
+const boot=d=>{if(d?.drafts)drafts=d.drafts;if(d?.cur)cur=d.cur;if(d?.selDay)selDay=d.selDay;show()};
+h?.ready?h.ready(boot):boot(h?.data??{});
+
+(async()=>{
+  const to=setTimeout(()=>{$("sync").textContent="Sur ce téléphone"},10000);
+  try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  if(!db){clearTimeout(to);$("sync").textContent="Sur ce téléphone";return}
+  db.doc("config/planning").onSnapshot(s=>{clearTimeout(to);if(s.exists){plan={...DEF,...s.data()};lsSet("coach_plan",plan);if(view()==="semaine")renderWeek()}else if(!s.metadata?.fromCache&&localStorage.getItem("coach_plan"))savePlan()},()=>{});
+  db.collection("logs").onSnapshot(s=>{clearTimeout(to);$("sync").textContent="Synchronisé ✓";
+    if(s.metadata?.fromCache&&!s.docs.length)return;
+    const remote=s.docs.map(d=>({...d.data()})),keys=new Set(remote.map(x=>x.k)),local=logs.filter(x=>!keys.has(x.k));
+    if(!s.metadata?.fromCache)local.forEach(o=>db.doc("logs/"+o.k).set(o).catch(()=>{}));
+    logs=[...remote,...local];lsSet("coach_logs",logs);
+    const v=view();if(v==="progres")renderProg();if(v==="semaine")renderWeek();
+  },()=>{$("sync").textContent="Sur ce téléphone"});
+})();
+}
+</script>
+</body>
+</html>
