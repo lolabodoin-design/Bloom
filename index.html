@@ -262,6 +262,11 @@ section.view{display:none}section.view.on{display:block;animation:up .35s ease}
       <li>+5 kg au hip thrust, le plus petit cran ailleurs.</li>
       <li>1-2 reps en réserve à chaque série.</li>
       <li>Une semaine plus légère toutes les 6-8 semaines, 48 h entre deux séances fessiers.</li></ul></div>
+    <div class="tip-c" style="--c:var(--lilac)"><h3>Un ventre dessiné</h3><ul>
+      <li>Des abdos visibles, c'est 2 choses : des abdos un peu plus épais (entraînement) et une fine couche de gras dessus (alimentation).</li>
+      <li>On ne peut pas brûler le gras « juste du ventre » : c'est ta recompo à ≈1 850 kcal qui fait ce travail.</li>
+      <li>3 séances d'abdos par semaine suffisent, avec au moins un exercice où tu montes la charge (crunch poulie).</li>
+      <li>Bas du dos plaqué et bassin enroulé : sinon ce sont les hanches qui travaillent.</li></ul></div>
     <div class="tip-c" style="--c:var(--peach)"><h3>Genou, sommeil et le reste</h3><ul>
       <li>Genou : gêne légère OK, vraie douleur = tu changes d'exercice. Si ça revient souvent, un kiné.</li>
       <li>7 à 9 h de sommeil : c'est la nuit que le muscle se construit.</li>
@@ -306,22 +311,52 @@ const SESS={
     {id:"rbl",n:"Relevé de buste léger",s:3,r:[10,15],rest:60,w:null,inc:2.5,tip:"Sur une jambe, ou à deux jambes plus léger."},
     {id:"kb2",n:"Kickback",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Machine ou poulie, par jambe."},
     {id:"ab2",n:"Abduction",s:3,r:[15,20],rest:60,w:70,inc:2.5,tip:"Finis en beauté : contrôle chaque rep."}]},
-  cardio:{name:"Cardio + abdos",c:"var(--lilac)",ic:"heart",goal:"Cardio doux pour rester sèche sans fatiguer tes fessiers.",free:[
-    ["Cardio 30-40 min","Marche inclinée ou vélo, à un rythme où tu peux parler. Pas d'intense la veille d'une séance fessiers."],
-    ["Abdos bas du ventre","Ta routine pilates. Envoie-la-moi dans le chat : je l'ajoute ici et je la booste."]],ex:[]},
-  haut:{name:"Haut du corps",c:"var(--mint)",ic:"arm",goal:"Poids légers : tonifier sans prendre de volume. + cardio et abdos.",free:[
+  cardio:{name:"Cardio + abdos bas",c:"var(--lilac)",ic:"heart",goal:"Cardio doux, puis abdos orientés bas du ventre. Repos courts : 30-45 s.",free:[
+    ["Cardio 30-40 min","Marche inclinée ou vélo, à un rythme où tu peux parler. Pas d'intense la veille d'une séance fessiers."]],ex:[
+    {id:"lr",n:"Leg raises (5 kg entre les pieds)",s:3,r:[12,15],rest:40,w:5,inc:1,tip:"Bas du dos collé au sol du début à la fin."},
+    {id:"svu",n:"Single leg V-ups",s:3,r:[10,12],rest:40,w:5,inc:1,tip:"Par jambe. Monte le buste ET la jambe en même temps."},
+    {id:"hsd",n:"Série haltère au sol (3 niveaux)",s:3,r:[20,25],rest:45,bw:1,tip:"Ta vidéo : 1 tour = niveau 1 (20 reps) + niveau 2 (25 reps) + niveau 3 (30 s). Note les reps du niveau 2."},
+    {id:"dbg",n:"Dead bugs (5 kg)",s:3,r:[10,12],rest:40,w:5,inc:1,tip:"Par côté. Lent et contrôlé, dos plaqué."},
+    {id:"hh",n:"Hollow hold",s:3,r:[20,40],u:"s",rest:40,bw:1,tip:"Nouveau. Position « banane » tenue : le meilleur pour le gainage du bas du ventre."}]},
+  cardio2:{name:"Cardio + abdos complet",c:"var(--peach)",ic:"heart",goal:"Cardio doux, puis un mix qui travaille tout le ventre. Repos 30-45 s.",free:[
+    ["Cardio 30-40 min","Marche inclinée ou vélo. Doux : demain c'est fessiers."]],ex:[
+    {id:"hkr",n:"Relevés de genoux (chaise romaine)",s:3,r:[10,15],rest:45,bw:1,tip:"Nouveau. Le plus efficace pour le bas du ventre : enroule le bassin en haut."},
+    {id:"su",n:"Sit-ups (5 kg)",s:3,r:[12,15],rest:40,w:5,inc:1,tip:"Monte en enroulant le dos, vertèbre par vertèbre."},
+    {id:"gd",n:"Gainage dynamique",s:3,r:[30,45],u:"s",rest:40,bw:1,tip:"Bassin stable, pas de fesses en l'air."},
+    {id:"pp",n:"Pallof press (poulie)",s:3,r:[10,12],rest:40,w:null,inc:2.5,tip:"Nouveau. Par côté. Le câble essaie de te tourner : tu résistes. Taille fine et gainage."},
+    {id:"tt2",n:"Toe touches (5 kg)",s:2,r:[15,20],rest:40,w:5,inc:1,tip:"Finisher : jambes à la verticale, tu montes l'haltère vers tes pieds."}]},
+  haut:{name:"Haut du corps",c:"var(--mint)",ic:"arm",goal:"Poids légers : tonifier sans prendre de volume. + cardio et abdos (haut du ventre et obliques).",free:[
     ["Cardio 20-30 min","Doux, comme le lundi."],
-    ["Ta vidéo haltères","Envoie-moi les mouvements : je les ajoute ici avec séries et charges."],
-    ["Abdos","Ta routine bas du ventre."]],ex:[
+    ["Ta vidéo haltères","Envoie-moi les mouvements : je les ajoute ici avec séries et charges."]],ex:[
     {id:"td",n:"Tirage dos",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Léger, mouvement contrôlé."},
-    {id:"pec",n:"Machine pecs",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Léger, mouvement contrôlé."}]},
+    {id:"pec",n:"Machine pecs",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Léger, mouvement contrôlé."},
+    {id:"cc",n:"Crunch à la poulie (corde)",s:3,r:[12,15],rest:45,w:null,inc:2.5,tip:"Nouveau. Le seul exo abdos où tu peux monter la charge : c'est lui qui « dessine » les carrés."},
+    {id:"tt",n:"Toe touches (5 kg)",s:3,r:[15,20],rest:40,w:5,inc:1,tip:"Monte l'haltère vers tes pieds, sans élan."},
+    {id:"sc",n:"Suitcase crunch (5 kg)",s:3,r:[12,15],rest:40,w:5,inc:1,tip:"Buste et genoux se rejoignent au milieu."},
+    {id:"rt",n:"Russian twist (5 kg)",s:3,r:[20,30],rest:40,w:5,inc:1,tip:"Total des deux côtés. Tourne les épaules, pas juste les bras."},
+    {id:"spl",n:"Gainage latéral",s:2,r:[30,45],u:"s",rest:30,bw:1,tip:"Nouveau. Par côté. Hanches hautes : obliques et taille."}]},
   repos:{name:"Repos",c:"var(--rest)",ic:"moon",goal:"Tes muscles se construisent pendant le repos. Dors bien, mange tes protéines.",free:[["Repos","Tes pas du quotidien suffisent."]],ex:[]}
 };
 const DAYS=[["lun","Lundi"],["mar","Mardi"],["mer","Mercredi"],["jeu","Jeudi"],["ven","Vendredi"],["sam","Samedi"],["dim","Dimanche"]];
-const DEF={lun:"cardio",mar:"fa",mer:"haut",jeu:"repos",ven:"cardio",sam:"fb",dim:"repos"};
+const DEF={lun:"cardio",mar:"fa",mer:"haut",jeu:"repos",ven:"cardio2",sam:"fb",dim:"repos"};
 const ALL={};for(const k in SESS)for(const e of SESS[k].ex)ALL[e.id]={...e,c:SESS[k].c};
 
 const HOW={
+ lr:{lab:"Pour bien cibler tes abdos",do:["Allongée sur le dos, mains sous les fesses ou le long du corps, haltère serré entre les pieds.","Monte les jambes tendues jusqu'à la verticale.","Redescends lentement jusqu'à frôler le sol, sans le toucher."],glute:["Plaque le bas du dos au sol : s'il décolle, ne descends pas aussi bas.","En haut, décolle un peu les fesses en enroulant le bassin : c'est ça qui fait travailler le bas du ventre.","Expire en montant."],err:"Cambrer en bas : ce sont les fléchisseurs de hanche et les lombaires qui travaillent."},
+ svu:{lab:"Pour bien cibler tes abdos",do:["Allongée, bras tendus derrière la tête avec l'haltère, jambes tendues.","Monte en même temps le buste et une jambe tendue, l'haltère vient vers le pied.","Redescends en contrôlant, change de jambe."],glute:["Enroule le dos en montant, menton légèrement rentré.","La jambe au sol reste plaquée."],err:"Tirer sur la nuque ou balancer avec élan."},
+ hsd:{lab:"Pour bien cibler tes abdos",do:["Assise, haltère debout devant toi entre tes jambes, appui sur les mains derrière, buste penché en arrière.","Niveau 1 : jambes tendues, tu les passes d'un côté de l'haltère puis de l'autre (20 reps).","Niveau 2 : jambes serrées et levées, petits battements par-dessus l'haltère d'un côté à l'autre (25 reps).","Niveau 3 : genoux ramenés, tu passes les jambes par-dessus l'haltère d'un côté à l'autre (30 s).","Les 3 niveaux à la suite = 1 tour, 3 tours."],glute:["Dos un peu arrondi, ventre rentré : ne t'affale pas sur les mains.","Plus tu penches le buste en arrière, plus c'est dur.","Garde les pieds décollés pendant tout le niveau."],err:"Se reposer sur les bras et creuser le dos."},
+ dbg:{lab:"Pour bien cibler tes abdos",do:["Sur le dos, haltère tenu bras tendus au-dessus de la poitrine, genoux pliés à 90° au-dessus des hanches.","Tends une jambe vers le sol en gardant le dos plaqué.","Reviens et change de jambe."],glute:["Le bas du dos ne doit jamais décoller : c'est tout l'exercice.","Expire longuement en tendant la jambe.","Lent : 2-3 secondes par mouvement."],err:"Aller vite et laisser le dos se creuser."},
+ hh:{lab:"Pour bien cibler tes abdos",do:["Sur le dos, bras tendus derrière la tête, jambes tendues.","Décolle épaules et jambes du sol : ton corps forme une « banane ».","Tiens la position en respirant."],glute:["Bas du dos collé au sol. Si tu n'y arrives pas, plie les genoux ou monte les jambes plus haut.","Ventre rentré, côtes basses."],err:"Dos creusé : remonte les jambes plutôt que de forcer."},
+ hkr:{lab:"Pour bien cibler tes abdos",do:["Sur la chaise romaine (avant-bras sur les appuis), ou suspendue à une barre.","Monte les genoux vers la poitrine.","En haut, enroule le bassin vers toi.","Redescends lentement, sans te balancer."],glute:["L'enroulement du bassin en haut, c'est ce qui fait travailler le bas du ventre.","Quand 15 reps deviennent faciles : jambes tendues, ou un haltère léger entre les pieds."],err:"Juste lever les genoux avec élan : ce sont les hanches qui travaillent."},
+ su:{lab:"Pour bien cibler tes abdos",do:["Allongée, genoux pliés, pieds au sol, haltère contre la poitrine.","Monte en enroulant le dos jusqu'à être assise.","Redescends lentement, vertèbre par vertèbre."],glute:["Expire en montant.","Pieds bloqués si besoin, mais ne tire pas avec les jambes."],err:"Monter dos droit d'un coup avec élan."},
+ gd:{lab:"Pour bien cibler tes abdos",do:["En planche sur les avant-bras ou les mains.","Selon ta vidéo : genoux à la poitrine, rotations de hanches ou montées sur les mains.","Garde un rythme régulier."],glute:["Fesses serrées, ventre rentré : le corps reste aligné.","Le bassin bouge le moins possible."],err:"Fesses trop hautes ou dos qui s'affaisse."},
+ pp:{lab:"Pour bien cibler tes abdos",do:["Debout de profil à la poulie réglée à hauteur de poitrine, poignée à deux mains contre le sternum.","Pousse les bras devant toi, tiens 2 secondes.","Ramène et recommence. Puis l'autre côté."],glute:["Le câble veut te faire tourner : tu ne bouges pas d'un millimètre.","Genoux légèrement fléchis, fesses et ventre serrés."],err:"Charger trop lourd et tourner le buste."},
+ tt:{lab:"Pour bien cibler tes abdos",do:["Allongée, jambes tendues à la verticale, haltère à bras tendus.","Monte le buste en amenant l'haltère vers tes pieds.","Redescends sans reposer complètement la tête."],glute:["Ce sont les abdos qui montent, pas les bras.","Jambes bien verticales."],err:"Donner des coups d'épaules."},
+ tt2:{lab:"Pour bien cibler tes abdos",do:["Même technique que le mercredi.","En fin de séance : vas-y jusqu'à la brûlure, en restant propre."],glute:["Expire en montant."],err:"Donner des coups d'épaules."},
+ sc:{lab:"Pour bien cibler tes abdos",do:["Assise en appui sur les mains ou allongée, haltère tenu.","Ramène en même temps genoux et buste l'un vers l'autre.","Tends à nouveau sans poser les pieds."],glute:["Ventre rentré pendant tout le mouvement.","Contrôle la phase où tu t'allonges."],err:"Se laisser tomber en arrière."},
+ rt:{lab:"Pour bien cibler tes abdos",do:["Assise, buste penché en arrière, pieds décollés (ou posés pour faciliter).","Haltère à deux mains, tourne d'un côté puis de l'autre.","Une rotation de chaque côté = 2 reps."],glute:["Ce sont les épaules qui tournent, pas seulement les bras.","Dos droit, pas avachi."],err:"Bouger juste les bras très vite."},
+ spl:{lab:"Pour bien cibler tes abdos",do:["Sur le côté, en appui sur l'avant-bras, jambes tendues l'une sur l'autre.","Monte les hanches pour aligner ton corps.","Tiens, puis change de côté."],glute:["Hanches hautes et poussées vers l'avant.","Pour corser : monte la jambe du dessus."],err:"Laisser tomber les hanches."},
+ cc:{lab:"Pour bien cibler tes abdos",do:["À genoux face à la poulie haute, corde tenue près de la tête.","Enroule le buste vers le sol en rapprochant tes côtes de ton bassin.","Remonte lentement."],glute:["Les hanches ne bougent pas : c'est le dos qui s'enroule.","Ce n'est pas un salut japonais : pense « je ferme mon ventre ».","Charge progressivement : c'est lui qui rend les abdos visibles."],err:"S'asseoir sur les talons et tirer avec les bras."},
  ht:{do:["Haut du dos calé sur le coussin, juste sous les omoplates. Pieds à plat, écartés largeur de hanches, un peu tournés vers l'extérieur.","Règle tes pieds pour qu'en haut du mouvement tes tibias soient bien verticaux.","Pousse dans les talons et monte les hanches jusqu'à ce que ton corps soit aligné des épaules aux genoux.","Tiens 1 seconde en serrant fort les fesses, puis redescends en contrôlant, sans poser complètement."],glute:["Menton rentré, regard vers tes genoux : ça bloque la cambrure et oblige les fesses à finir le mouvement.","Bascule le bassin vers l'arrière en haut, comme si tu voulais rentrer le nombril vers le menton.","Pousse les genoux légèrement vers l'extérieur.","Si tu sens l'arrière des cuisses, tes pieds sont trop loin : rapproche-les."],err:"Monter trop haut en cambrant : ce sont tes lombaires qui travaillent, pas tes fessiers."},
  rb:{do:["Règle le boudin au niveau du haut des cuisses, pour pouvoir plier franchement aux hanches.","Pieds tournés vers l'extérieur, disque ou haltère contre la poitrine.","Descends en arrondissant légèrement le haut du dos.","Remonte en serrant les fesses et arrête-toi quand ton corps est aligné."],glute:["Pousse les genoux vers l'extérieur contre l'appui pendant tout le mouvement.","Pense « je pousse mes hanches dans le boudin », pas « je relève mon dos ».","Garde le dos légèrement arrondi : c'est ce qui enlève le travail des lombaires et des ischios.","Tiens 1 seconde en haut en serrant."],err:"Dos bien droit et monter au-dessus de l'alignement : le bas du dos et les ischios prennent le dessus."},
  kb:{do:["Bracelet de cheville sur la poulie basse, mains sur la machine.","Penche le buste vers l'avant, environ à 45°, genou d'appui légèrement fléchi.","Pousse la jambe vers l'arrière et un peu vers l'extérieur, jusqu'à sentir la fesse se contracter.","Reviens lentement en laissant la jambe passer devant toi pour étirer la fesse."],glute:["Le buste penché étire la fesse au départ : c'est là que le muscle travaille le plus.","Ne monte pas la jambe trop haut : dès que tu cambres, ce sont les lombaires qui travaillent.","Pointe légèrement le pied vers l'extérieur.","Garde le bassin face à la machine, sans tourner."],err:"Balancer la jambe avec élan et cambrer en haut : la fesse ne fait presque rien."},
@@ -353,6 +388,7 @@ const exLogs=id=>logs.filter(x=>x.ex===id).sort((a,b)=>a.ts-b.ts);
 const lastLog=id=>{const l=exLogs(id);return l[l.length-1]};
 const doneOn=(sess,date)=>logs.some(x=>x.ex==="_done_"+sess&&x.date===date);
 function advice(e,l){
+  if(e.bw){const U=e.u==="s"?" s":" reps";if(!l)return {w:null,t:"Vise "+e.r[0]+"-"+e.r[1]+U+" par série."};const r=repsOf(l.reps);if(r.length>=e.s&&r.every(x=>x>=e.r[1]))return {w:null,t:"Haut de fourchette atteint : ajoute "+(e.u==="s"?"10 s":"2-3 reps")+" ou rends-le plus dur !",up:1};return {w:null,t:"Dernière fois : "+l.reps+U+". Essaie d'en gagner un peu."}}
   if(!l)return {w:e.w,t:e.w?"Poids de départ : "+kg(e.w)+". Ajuste si besoin.":"Choisis un poids où tu finis avec 1-2 reps en réserve."};
   const r=repsOf(l.reps);
   if(r.length>=e.s&&r.every(x=>x>=e.r[1])){const w=+(l.w+e.inc).toFixed(1);return {w,t:"Haut de fourchette atteint la dernière fois : on passe à "+kg(w)+" !",up:1}}
@@ -395,14 +431,14 @@ function exHTML(e,c){
   const l=lastLog(e.id),a=advice(e,l),d=draft(e),best=exLogs(e.id).reduce((m,x)=>Math.max(m,x.w),0),full=d.done.every(Boolean);
   return `<div class="ex${full?" full":""}" id="ex-${e.id}" style="--c:${c}">
   <h3><span>${esc(e.n)}</span>${best?`<span class="pr">Record ${kg(best)}</span>`:""}</h3>
-  <div class="tags"><span>${e.s} séries</span><span>${e.r[0]}-${e.r[1]} reps</span><span>Repos ${mmss(e.rest)}</span></div>
+  <div class="tags"><span>${e.s} séries</span><span>${e.r[0]}-${e.r[1]} ${e.u==="s"?"sec":"reps"}</span><span>Repos ${mmss(e.rest)}</span></div>
   <p class="tip">${esc(e.tip)}</p>
-  ${HOW[e.id]?`<details class="how"><summary>Comment bien le faire</summary><p class="hl">Les étapes</p><ol>${HOW[e.id].do.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="hl">Pour bien cibler tes fessiers</p><ul>${HOW[e.id].glute.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="err"><b>Erreur fréquente :</b> ${esc(HOW[e.id].err)}</p></details>`:""}
+  ${HOW[e.id]?`<details class="how"><summary>Comment bien le faire</summary><p class="hl">Les étapes</p><ol>${HOW[e.id].do.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="hl">${HOW[e.id].lab||"Pour bien cibler tes fessiers"}</p><ul>${HOW[e.id].glute.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="err"><b>Erreur fréquente :</b> ${esc(HOW[e.id].err)}</p></details>`:""}
   <div class="adv${a.up?" up":""}">${esc(a.t)}</div>
-  <div class="wt"><span class="lbl">Poids (kg)</span><div class="step"><button data-w="-" data-ex="${e.id}" aria-label="Moins de poids">−</button><input id="w-${e.id}" inputmode="decimal" value="${esc(d.w)}" aria-label="Poids en kg"><button data-w="+" data-ex="${e.id}" aria-label="Plus de poids">+</button></div></div>
-  <div class="sets">${d.reps.map((r,i)=>`<div class="set${d.done[i]?" done":""}"><span>Série ${i+1}</span><label class="rp"><input id="r-${e.id}-${i}" inputmode="numeric" value="${esc(r)}" aria-label="Reps série ${i+1}">reps</label><button class="chk" data-chk="${e.id}" data-i="${i}" aria-label="Série ${i+1} faite">${CHECK}</button></div>`).join("")}</div>
+  ${e.bw?"":`<div class="wt"><span class="lbl">Poids (kg)</span><div class="step"><button data-w="-" data-ex="${e.id}" aria-label="Moins de poids">−</button><input id="w-${e.id}" inputmode="decimal" value="${esc(d.w)}" aria-label="Poids en kg"><button data-w="+" data-ex="${e.id}" aria-label="Plus de poids">+</button></div></div>`}
+  <div class="sets">${d.reps.map((r,i)=>`<div class="set${d.done[i]?" done":""}"><span>Série ${i+1}</span><label class="rp"><input id="r-${e.id}-${i}" inputmode="numeric" value="${esc(r)}" aria-label="Reps série ${i+1}">${e.u==="s"?"sec":"reps"}</label><button class="chk" data-chk="${e.id}" data-i="${i}" aria-label="Série ${i+1} faite">${CHECK}</button></div>`).join("")}</div>
   <button class="save" data-save="${e.id}">Enregistrer l'exercice</button>
-  <div class="last">${l?`Dernière fois (${fmtD(l.date)}) : ${kg(l.w)} · ${esc(l.reps)}`:"Première fois : à toi de jouer"}</div></div>`;
+  <div class="last">${l?`Dernière fois (${fmtD(l.date)}) : ${e.bw?"":kg(l.w)+" · "}${esc(l.reps)}`:"Première fois : à toi de jouer"}</div></div>`;
 }
 function renderSess(){
   if(!cur)cur=plan[todayKey()]!=="repos"?plan[todayKey()]:"fa";
@@ -424,7 +460,7 @@ function spark(l,c){
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${path} L${pts[pts.length-1][0]} ${H} L${pts[0][0]} ${H}Z" fill="${c}" opacity=".15"/><path d="${path}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="${c}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`;
 }
 function renderProg(){
-  const ids=Object.keys(ALL).filter(id=>logs.some(l=>l.ex===id));
+  const ids=Object.keys(ALL).filter(id=>!ALL[id].bw&&logs.some(l=>l.ex===id));
   if(!ids.length){$("progs").innerHTML=`<div class="empty">Rien encore ! Enregistre tes poids pendant ta prochaine séance et tes courbes vont apparaître ici.</div>`;return}
   $("progs").innerHTML=ids.map(id=>{const e=ALL[id],l=exLogs(id),last=l[l.length-1],d=+(last.w-l[0].w).toFixed(1);
     return `<div class="prog" style="--c:${e.c}"><h3>${esc(e.n)}</h3><div><span class="big">${kg(last.w)}</span>${d>0?`<span class="delta">+${kg(d)}</span>`:""}</div>${spark(l.slice(-12),e.c)}
@@ -470,7 +506,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.s){cur=t.dataset.s;renderSess();scrollTo({top:0});return}
   if(t.dataset.w){const e2=ALL[t.dataset.ex],d=draft(e2),v=parseFloat(String(d.w).replace(",","."))||0,n=Math.max(0,+(v+(t.dataset.w==="+"?e2.inc:-e2.inc)).toFixed(1));d.w=n;$("w-"+e2.id).value=n;return}
   if(t.dataset.chk){const e2=ALL[t.dataset.chk],d=draft(e2),i=+t.dataset.i;d.done[i]=!d.done[i];const row=t.closest(".set");row.classList.toggle("done",d.done[i]);t.closest(".ex").classList.toggle("full",d.done.every(Boolean));refreshHead();if(d.done[i]){const last=d.done.every(Boolean);if(!last)startTimer(e2.rest);else stopTimer()}return}
-  if(t.dataset.save){const e2=ALL[t.dataset.save],d=draft(e2),w=parseFloat(String(d.w).replace(",","."));
+  if(t.dataset.save){const e2=ALL[t.dataset.save],d=draft(e2),w=e2.bw?0:parseFloat(String(d.w).replace(",","."));
     if(!(w>=0)){$("w-"+e2.id).focus();return}
     const idx=d.done.some(Boolean)?d.done.map((x,i)=>x?i:-1).filter(i=>i>=0):d.reps.map((_,i)=>i);
     const reps=idx.map(i=>repsOf(d.reps[i])[0]).filter(n=>n>0).join("-");if(!reps)return;
