@@ -360,8 +360,15 @@ const SESS={
     {id:"tt2",n:"Toe touches (5 kg)",s:2,r:[15,20],rest:40,w:5,inc:1,tip:"Finisher : jambes à la verticale, tu montes l'haltère vers tes pieds."}]},
   haut:{name:"Haut du corps",c:"var(--mint)",ic:"arm",goal:"Poids légers : tonifier sans prendre de volume. + cardio et abdos (haut du ventre et obliques).",free:[
     ["Cardio 20-30 min","Doux, comme le lundi."],
-    ["Ta vidéo haltères","Envoie-moi les mouvements : je les ajoute ici avec séries et charges."]],ex:[
-    {id:"td",n:"Tirage dos",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Léger, mouvement contrôlé."},
+    ["Circuit haltères 2 kg","45 s par exercice, enchaînés, 30 s de pause entre deux exos. Vise 2 à 3 tours selon ton énergie. Note les secondes tenues à chaque tour."]],ex:[
+    {id:"sw",n:"Swimmers",s:3,r:[45,45],u:"s",rest:30,w:2,inc:1,tip:"Grands cercles de bras tendus, épaules basses."},
+    {id:"sco",n:"Single arm chest opener",s:3,r:[45,45],u:"s",rest:30,w:2,inc:1,tip:"Un bras puis l'autre au tour suivant. Ouvre la poitrine, regarde ta main."},
+    {id:"bor",n:"Bent over row combo",s:3,r:[45,45],u:"s",rest:30,w:2,inc:1,tip:"Buste penché, dos plat, coudes qui frôlent le corps."},
+    {id:"cxc",n:"Cross curls",s:3,r:[45,45],u:"s",rest:30,w:2,inc:1,tip:"L'haltère monte en diagonale vers l'épaule opposée."},
+    {id:"frr",n:"Front raise + rotation",s:3,r:[45,45],u:"s",rest:30,w:2,inc:1,tip:"Monte à hauteur d'épaules, pas plus."},
+    {id:"ctp",n:"Cactus to prayer press",s:3,r:[45,45],u:"s",rest:30,w:2,inc:1,tip:"Coudes à hauteur d'épaules, avant-bras qui se rejoignent devant le visage."},
+    {id:"tri",n:"Extension triceps au-dessus de la tête",s:3,r:[45,45],u:"s",rest:30,w:3,inc:1,tip:"Nouveau. Pour l'arrière du bras, le seul muscle du bras pas encore travaillé."},
+    {id:"td",n:"Tirage vertical",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Léger, mouvement contrôlé."},
     {id:"pec",n:"Machine pecs",s:3,r:[12,15],rest:60,w:null,inc:2.5,tip:"Léger, mouvement contrôlé."},
     {id:"cc",n:"Crunch à la poulie (corde)",s:3,r:[12,15],rest:45,w:null,inc:2.5,tip:"Nouveau. Le seul exo abdos où tu peux monter la charge : c'est lui qui « dessine » les carrés."},
     {id:"tt",n:"Toe touches (5 kg)",s:3,r:[15,20],rest:40,w:5,inc:1,tip:"Monte l'haltère vers tes pieds, sans élan."},
@@ -375,6 +382,14 @@ const DEF={lun:"cardio",mar:"fa",mer:"haut",jeu:"repos",ven:"cardio2",sam:"fb",d
 const ALL={};for(const k in SESS)for(const e of SESS[k].ex)ALL[e.id]={...e,c:SESS[k].c};
 
 const HOW={
+ sw:{lab:"Pour bien le faire",do:["Allongée sur le ventre (ou debout buste penché), un haltère de 2 kg dans chaque main, bras tendus devant toi.","Fais un grand cercle : les bras passent sur les côtés puis le long du corps, et reviennent devant.","Continue en rythme régulier pendant 45 s."],glute:["Épaules loin des oreilles pendant tout le mouvement.","Bras tendus, mouvement ample et lent.","C'est un excellent exo de posture : il redresse les épaules."],err:"Hausser les épaules et faire des petits cercles rapides."},
+ sco:{lab:"Pour bien le faire",do:["Debout buste penché (ou allongée sur le côté), haltère dans une main, bras tendu vers le bas.","Ouvre le bras vers le haut et l'arrière en tournant la poitrine, regarde ta main.","Redescends lentement. Change de bras au tour suivant."],glute:["Le mouvement vient du haut du dos, pas seulement du bras.","Garde les hanches immobiles."],err:"Balancer le bras avec élan."},
+ bor:{lab:"Pour bien le faire",do:["Buste penché à 45°, genoux légèrement fléchis, dos plat.","Tire les haltères vers les hanches en serrant les omoplates.","Selon ta vidéo, enchaîne avec l'ouverture des bras sur les côtés.","Redescends en contrôlant."],glute:["Dos plat, ventre rentré.","Pense « je serre un crayon entre mes omoplates »."],err:"Arrondir le dos et tirer avec les bras seulement."},
+ cxc:{lab:"Pour bien le faire",do:["Debout, haltères le long du corps, paumes face aux cuisses.","Monte un haltère en diagonale vers l'épaule opposée.","Redescends, puis l'autre bras."],glute:["Les coudes restent collés au corps.","Descente lente : c'est là que le bras se tonifie."],err:"Balancer le buste pour monter."},
+ frr:{lab:"Pour bien le faire",do:["Debout, haltères devant les cuisses.","Monte les bras tendus devant toi jusqu'à hauteur d'épaules.","En haut, fais la rotation de ta vidéo, puis redescends lentement."],glute:["Pas plus haut que les épaules.","Ventre serré, sans cambrer."],err:"Monter avec élan en se penchant en arrière."},
+ ctp:{lab:"Pour bien le faire",do:["Bras en « cactus » : coudes à hauteur d'épaules, avant-bras vers le haut.","Ramène les avant-bras l'un contre l'autre devant ton visage (« prière »).","Ouvre de nouveau, puis pousse les haltères au-dessus de la tête si ta vidéo le fait."],glute:["Coudes toujours à hauteur d'épaules.","Ne cambre pas en poussant au-dessus de la tête : côtes basses."],err:"Laisser tomber les coudes au fil des secondes."},
+ tri:{lab:"Pour bien le faire",do:["Debout ou assise, un haltère tenu à deux mains au-dessus de la tête.","Plie les coudes pour descendre l'haltère derrière la tête.","Tends les bras pour remonter."],glute:["Coudes pointés vers le plafond, serrés près de la tête.","Ventre serré, pas de cambrure."],err:"Écarter les coudes."},
+
  lr:{lab:"Pour bien cibler tes abdos",do:["Allongée sur le dos, mains sous les fesses ou le long du corps, haltère serré entre les pieds.","Monte les jambes tendues jusqu'à la verticale.","Redescends lentement jusqu'à frôler le sol, sans le toucher."],glute:["Plaque le bas du dos au sol : s'il décolle, ne descends pas aussi bas.","En haut, décolle un peu les fesses en enroulant le bassin : c'est ça qui fait travailler le bas du ventre.","Expire en montant."],err:"Cambrer en bas : ce sont les fléchisseurs de hanche et les lombaires qui travaillent."},
  svu:{lab:"Pour bien cibler tes abdos",do:["Allongée, bras tendus derrière la tête avec l'haltère, jambes tendues.","Monte en même temps le buste et une jambe tendue, l'haltère vient vers le pied.","Redescends en contrôlant, change de jambe."],glute:["Enroule le dos en montant, menton légèrement rentré.","La jambe au sol reste plaquée."],err:"Tirer sur la nuque ou balancer avec élan."},
  hsd:{lab:"Pour bien cibler tes abdos",do:["Assise, haltère debout devant toi entre tes jambes, appui sur les mains derrière, buste penché en arrière.","Niveau 1 : jambes tendues, tu les passes d'un côté de l'haltère puis de l'autre (20 reps).","Niveau 2 : jambes serrées et levées, petits battements par-dessus l'haltère d'un côté à l'autre (25 reps).","Niveau 3 : genoux ramenés, tu passes les jambes par-dessus l'haltère d'un côté à l'autre (30 s).","Les 3 niveaux à la suite = 1 tour, 3 tours."],glute:["Dos un peu arrondi, ventre rentré : ne t'affale pas sur les mains.","Plus tu penches le buste en arrière, plus c'est dur.","Garde les pieds décollés pendant tout le niveau."],err:"Se reposer sur les bras et creuser le dos."},
@@ -399,8 +414,8 @@ const HOW={
  rbl:{do:["Même réglage que le relevé de buste du mardi.","Version une jambe : l'autre jambe pliée derrière, sans appui.","Ou à deux jambes, sans charge ou très léger.","Monte en serrant les fesses, tiens 1 seconde."],glute:["Mêmes repères : dos un peu arrondi, genoux vers l'extérieur.","Sur une jambe, la fesse travaille seule : idéal pour sentir le muscle.","Contrôle la descente."],err:"Remonter en cambrant au-dessus de l'alignement."},
  kb2:{do:["À la machine kickback : genou ou pied sur l'appui, selon le modèle. Sinon, même technique qu'à la poulie.","Buste penché, dos neutre.","Pousse la jambe vers l'arrière jusqu'à la contraction de la fesse.","Reviens lentement."],glute:["Petite amplitude en haut, sans cambrer.","Tiens 1 seconde en haut.","Pousse avec le talon, pas avec la pointe du pied."],err:"Cambrer pour aller plus haut."},
  ab2:{do:["Même technique que le mardi.","Tu peux alterner : une série buste penché, une série buste droit."],glute:["Buste penché = haut de la fesse, buste droit = côté de la hanche.","Finis la dernière série avec quelques demi-reps en position écartée."],err:"Aller trop vite et perdre la contraction."},
- td:{do:["Assise, cuisses calées, prise un peu plus large que les épaules.","Poitrine sortie, épaules basses.","Tire la barre vers le haut de la poitrine en ramenant les coudes vers le bas.","Remonte lentement."],glute:["Ici on ne cible pas les fessiers : léger, pour tonifier le dos et la posture sans volume."],err:"Tirer avec les bras et se pencher en arrière."},
- pec:{do:["Dos collé au dossier, poignées à hauteur de poitrine.","Ramène les bras devant toi en arc de cercle, coudes légèrement fléchis.","Serre 1 seconde, reviens lentement."],glute:["Ici on ne cible pas les fessiers : léger, 12-15 reps, pour tonifier sans volume."],err:"Charger trop lourd et décoller le dos."}
+ td:{lab:"Pour bien le faire",do:["Assise, cuisses calées, prise un peu plus large que les épaules.","Poitrine sortie, épaules basses.","Tire la barre vers le haut de la poitrine en ramenant les coudes vers le bas.","Remonte lentement."],glute:["Léger, pour tonifier le dos et redresser la posture sans prendre de volume."],err:"Tirer avec les bras et se pencher en arrière."},
+ pec:{lab:"Pour bien le faire",do:["Dos collé au dossier, poignées à hauteur de poitrine.","Ramène les bras devant toi en arc de cercle, coudes légèrement fléchis.","Serre 1 seconde, reviens lentement."],glute:["Léger, 12-15 reps, pour tonifier sans prendre de volume."],err:"Charger trop lourd et décoller le dos."}
 };
 let plan={...DEF},logs=[],cur=null,selDay=null,db=null,drafts={};
 const $=i=>document.getElementById(i);
@@ -424,9 +439,9 @@ function advice(e,l){
   if(e.bw){const U=e.u==="s"?" s":" reps";if(!l)return {w:null,t:"Vise "+e.r[0]+"-"+e.r[1]+U+" par série."};const r=repsOf(l.reps);if(r.length>=e.s&&r.every(x=>x>=e.r[1]))return {w:null,t:"Haut de fourchette atteint : ajoute "+(e.u==="s"?"10 s":"2-3 reps")+" ou rends-le plus dur !",up:1};return {w:null,t:"Dernière fois : "+l.reps+U+". Essaie d'en gagner un peu."}}
   if(!l)return {w:e.w,t:e.w?"Poids de départ : "+kg(e.w)+". Ajuste si besoin.":"Choisis un poids où tu finis avec 1-2 reps en réserve."};
   const r=repsOf(l.reps);
-  if(r.length>=e.s&&r.every(x=>x>=e.r[1])){const w=+(l.w+e.inc).toFixed(1);return {w,t:"Haut de fourchette atteint la dernière fois : on passe à "+kg(w)+" !",up:1}}
-  if(r.length&&r.some(x=>x<e.r[0]))return {w:l.w,t:"Garde "+kg(l.w)+" et vise au moins "+e.r[0]+" reps partout."};
-  return {w:l.w,t:"Garde "+kg(l.w)+" et essaie de gagner 1 rep sur une série."};
+  if(r.length>=e.s&&r.every(x=>x>=e.r[1])){const w=+(l.w+e.inc).toFixed(1);return {w,t:""+(e.u==="s"?"45 s tenues partout la dernière fois":"Haut de fourchette atteint la dernière fois")+" : on passe à "+kg(w)+" !",up:1}}
+  if(r.length&&r.some(x=>x<e.r[0]))return {w:l.w,t:"Garde "+kg(l.w)+" et vise au moins "+e.r[0]+(e.u==="s"?" s":" reps")+" partout."};
+  return {w:l.w,t:"Garde "+kg(l.w)+(e.u==="s"?" et tiens les 45 s sur chaque tour.":" et essaie de gagner 1 rep sur une série.")};
 }
 function draft(e){if(!drafts[e.id]){const a=advice(e,lastLog(e.id));drafts[e.id]={w:a.w??"",reps:Array(e.s).fill(String(e.r[1])),done:Array(e.s).fill(false)}}return drafts[e.id]}
 
@@ -461,7 +476,7 @@ function exHTML(e,c){
   const l=lastLog(e.id),a=advice(e,l),d=draft(e),best=exLogs(e.id).reduce((m,x)=>Math.max(m,x.w),0),full=d.done.every(Boolean);
   return `<div class="ex${full?" full":""}" id="ex-${e.id}" style="--c:${c}">
   <h3><span>${esc(e.n)}</span>${best?`<span class="pr">Record ${kg(best)}</span>`:""}</h3>
-  <div class="tags"><span>${e.s} séries</span><span>${e.r[0]}-${e.r[1]} ${e.u==="s"?"sec":"reps"}</span><span>Repos ${mmss(e.rest)}</span></div>
+  <div class="tags"><span>${e.s} séries</span><span>${e.r[0]===e.r[1]?e.r[0]:e.r[0]+"-"+e.r[1]} ${e.u==="s"?"sec":"reps"}</span><span>Repos ${mmss(e.rest)}</span></div>
   <p class="tip">${esc(e.tip)}</p>
   ${HOW[e.id]?`<details class="how"><summary>Comment bien le faire</summary><p class="hl">Les étapes</p><ol>${HOW[e.id].do.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="hl">${HOW[e.id].lab||"Pour bien cibler tes fessiers"}</p><ul>${HOW[e.id].glute.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="err"><b>Erreur fréquente :</b> ${esc(HOW[e.id].err)}</p></details>`:""}
   <div class="adv${a.up?" up":""}">${esc(a.t)}</div>
